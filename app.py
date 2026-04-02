@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import io
+from pathlib import Path
 
 st.set_page_config(page_title="月次労務レポート プロンプト生成", page_icon="📊", layout="wide")
 
@@ -334,7 +335,7 @@ with col1:
     uploaded = st.file_uploader("勤怠データCSV（ジョブカン・マネーフォワード等）", type=["csv"])
 with col2:
     st.info("📎 サンプルCSVで試す場合は下のボタンを使ってください")
-    with open("/Users/isotsukaryouta/03_CSO/月次労務レポート/sample_data.csv", "rb") as f:
+    with open(Path(__file__).parent / "sample_data.csv", "rb") as f:
         st.download_button("サンプルCSVをダウンロード", f, file_name="sample_data.csv", mime="text/csv")
 
 if uploaded:
